@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA Careers Official - Verified Job Opportunities</title>
+    <meta name="description" content="Official career portal for USPS, Kelly Services, Waste Management, and more. Apply for verified high-paying roles across the United States.">
+    
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --usa-blue: #002868;
+            --usa-red: #bf0a30;
+            --accent-gold: #ffc107;
+            --bg-light: #f8fafc;
+        }
+
+        body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; background-color: var(--bg-light); color: #1e293b; overflow-x: hidden; }
+        
+        /* Contact Header */
+        .top-header { background: #0088cc; color: white; padding: 12px; text-align: center; font-weight: 600; position: sticky; top: 0; z-index: 2000; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .top-header a { color: white; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; }
+
+        /* Main Navigation */
+        nav { background: white; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--usa-blue); }
+        .logo { font-size: 26px; font-weight: 800; color: var(--usa-blue); letter-spacing: -1px; }
+        .logo span { color: var(--usa-red); }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(45deg, rgba(0,40,104,0.9), rgba(191,10,48,0.8)), url('https://images.unsplash.com/photo-1550005809-91ad75fb315f?auto=format&fit=crop&w=1200&q=80'); background-size: cover; background-position: center; color: white; padding: 80px 20px; text-align: center; }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 18px; opacity: 0.9; max-width: 800px; margin: 0 auto; }
+
+        /* Scrolling News Ticker */
+        .ticker-wrap { background: #1e293b; color: var(--accent-gold); padding: 12px 0; font-weight: bold; font-size: 14px; overflow: hidden; white-space: nowrap; }
+        .ticker-move { display: inline-block; animation: ticker-scroll 40s linear infinite; }
+        @keyframes ticker-scroll { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* Job Card Grid */
+        .main-content { max-width: 1200px; margin: 50px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 35px; }
+        
+        .job-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative; }
+        .job-card:hover { transform: translateY(-12px); box-shadow: 0 25px 50px rgba(0,0,0,0.15); }
+
+        /* Multi-Image Auto Slider */
+        .image-slider { width: 100%; height: 240px; position: relative; overflow: hidden; }
+        .image-slider img { width: 100%; height: 100%; object-fit: cover; position: absolute; opacity: 0; transition: opacity 1.2s ease-in-out; }
+        .image-slider img.active { opacity: 1; }
+
+        .job-body { padding: 30px; }
+        .job-badge { background: #dcfce7; color: #166534; padding: 5px 12px; border-radius: 50px; font-size: 11px; font-weight: 700; display: inline-block; margin-bottom: 10px; border: 1px solid #bbf7d0; }
+        .job-title { font-size: 22px; font-weight: 700; color: var(--usa-blue); margin: 5px 0; }
+        .job-info { font-size: 14px; color: #64748b; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .job-salary { font-size: 20px; font-weight: 800; color: var(--usa-red); margin-bottom: 20px; }
+        
+        .apply-btn { display: block; text-align: center; background: linear-gradient(to right, var(--usa-blue), #0040a8); color: white; text-decoration: none; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,40,104,0.2); }
+        .apply-btn:hover { background: linear-gradient(to right, var(--usa-red), #900); transform: scale(1.02); }
+
+        /* Dynamic Pop Notification (Bottom Left) */
+        #activity-pop {
+            position: fixed; bottom: 30px; left: 25px; background: white; border-radius: 15px; padding: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 15px;
+            z-index: 10000; transform: translateX(-160%); transition: 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            max-width: 340px; border-bottom: 5px solid var(--usa-red);
+        }
+        #activity-pop.show { transform: translateX(0); }
+        .pop-user-img { width: 55px; height: 55px; border-radius: 50%; border: 3px solid #f1f5f9; }
+        .pop-text b { color: var(--usa-blue); font-size: 15px; display: block; }
+        .pop-text span { font-size: 13px; color: #475569; }
+
+        /* Sidebar Ad (Hidden on mobile) */
+        .sidebar-ad { position: fixed; left: 10px; top: 150px; z-index: 500; }
+        @media (max-width: 1400px) { .sidebar-ad { display: none; } }
+
+        /* Footer & Access Buttons */
+        footer { background: #0f172a; color: white; padding: 80px 20px; text-align: center; }
+        .footer-cta { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+        .access-btn { background: var(--accent-gold); color: #000; padding: 20px 45px; border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 18px; border: 3px solid white; transition: 0.3s; box-shadow: 0 10px 20px rgba(255,193,7,0.3); }
+        .access-btn:hover { background: white; color: var(--usa-blue); }
+
+        .ad-slot { margin: 30px auto; text-align: center; max-width: 100%; overflow: hidden; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <!-- Essential Ad Scripts -->
+    <script src="https://pl28866743.effectivegatecpm.com/75/84/1e/75841edc73582b3c7a7fa128d0aa586b.js"></script>
+    <script src="https://pl28867155.effectivegatecpm.com/f5/14/ef/f514ef974ccdffafc757eb1cf80ed16a.js"></script>
+</head>
+<body>
+
+    <!-- Top Contact Nav -->
+    <div class="top-header">
+        <a href="https://t.me/+x6FDZ0s35oU0ZmU1" target="_blank">
+            <i class="fab fa-telegram"></i> JOIN THE OFFICIAL USA CAREER TELEGRAM GROUP FOR DIRECT HIRING UPDATES
+        </a>
+    </div>
+
+    <nav>
+        <div class="logo">USA<span>CAREERS</span>.GOV</div>
+        <div class="ad-slot">
+            <!-- Banner 320x50 -->
+            <script>
+                atOptions = { 'key' : 'bd63bc8c41d1976b026df8596691372d', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/bd63bc8c41d1976b026df8596691372d/invoke.js"></script>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Your Future Starts Here.</h1>
+        <p>Apply for verified government and private sector jobs. Join over 2.5 million Americans who found their careers through our portal this year.</p>
+    </div>
+
+    <!-- Scrolling Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker-move">
+            🔥 URGENT: USPS is hiring 2,500 Mail Carriers Nationwide (Salary: $21.19/hr) • Kelly Services: New Office & Remote positions in NY, TX, FL • Waste Management: Hiring Drivers with $5000 Bonus • Dollar Tree: Store Manager vacancies in 45 States • APPLY NOW!
+        </div>
+    </div>
+
+    <!-- Sidebar Ad -->
+    <div class="sidebar-ad">
+        <script>
+            atOptions = { 'key' : '058078357aac4534e50d753945d2b67a', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };
+        </script>
+        <script src="https://www.highperformanceformat.com/058078357aac4534e50d753945d2b67a/invoke.js"></script>
+    </div>
+
+    <div class="main-content">
+        
+        <!-- Kelly Services -->
+        <div class="job-card">
+            <div class="image-slider">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=600&q=80">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="job-body">
+                <span class="job-badge"><i class="fas fa-check-circle"></i> VERIFIED PARTNER</span>
+                <h3 class="job-title">Kelly Services - Admin/IT</h3>
+                <div class="job-info"><i class="fas fa-map-marker-alt"></i> Nationwide, USA (Remote Available)</div>
+                <div class="job-salary">$25.00 - $55.00 / hour</div>
+                <a href="https://www.aplfb8trk.com/3KT1XPJ4/B9PC5ZQ/?sub1=ft" class="apply-btn">Submit Application</a>
+            </div>
+        </div>
+
+        <!-- Waste Management -->
+        <div class="job-card">
+            <div class="image-slider">
+                <img src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&w=600&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80">
+                <img src="https://images.unsplash.com/photo-1617196034183-421b4917c92d?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="job-body">
+                <span class="job-badge"><i class="fas fa-truck"></i> CDL ROLES</span>
+                <h3 class="job-title">Waste Management Driver</h3>
+                <div class="job-info"><i class="fas fa-map-marker-alt"></i> NY, TX, FL, CA, IL</div>
+                <div class="job-salary">$5,200 - $7,500 / month</div>
+                <a href="https://www.aplfb8trk.com/3KT1XPJ4/BWTSSLS/?sub1=ds" class="apply-btn">Submit Application</a>
+            </div>
+        </div>
+
+        <!-- Ad 300x250 inside grid -->
+        <div class="job-card" style="display:flex; align-items:center; justify-content:center;">
+            <script>
+                atOptions = { 'key' : '28ca2405c244ce1b91181c2d096226a0', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/28ca2405c244ce1b91181c2d096226a0/invoke.js"></script>
+        </div>
+
+        <!-- Dollar Tree -->
+        <div class="job-card">
+            <div class="image-slider">
+                <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80">
+                <img src="https://images.unsplash.com/photo-1516594798947-e65505dbb29d?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="job-body">
+                <span class="job-badge"><i class="fas fa-store"></i> RETAIL JOBS</span>
+                <h3 class="job-title">Dollar Tree Store Associate</h3>
+                <div class="job-info"><i class="fas fa-map-marker-alt"></i> Local Centers, USA</div>
+                <div class="job-salary">$16.50 - $28.00 / hour</div>
+                <a href="https://www.aplfb8trk.com/3KT1XPJ4/BB781BS/?sub1=sw" class="apply-btn">Submit Application</a>
+            </div>
+        </div>
+
+        <!-- USPS -->
+        <div class="job-card">
+            <div class="image-slider">
+                <img src="https://images.unsplash.com/photo-1623910543632-49f315a6b093?auto=format&fit=crop&w=600&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1610444583731-97175951214f?auto=format&fit=crop&w=600&q=80">
+                <img src="https://images.unsplash.com/photo-1520690214124-2405c5217036?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="job-body">
+                <span class="job-badge"><i class="fas fa-flag-usa"></i> FEDERAL JOB</span>
+                <h3 class="job-title">USPS Mail Delivery Carrier</h3>
+                <div class="job-info"><i class="fas fa-map-marker-alt"></i> All 50 States, Federal Hubs</div>
+                <div class="job-salary">$21.19/hr + Federal Pension</div>
+                <a href="https://www.aplfb8trk.com/3KT1XPJ4/B9WWNX6/?sub1=az" class="apply-btn">Submit Application</a>
+            </div>
+        </div>
+
+        <!-- Cleaning -->
+        <div class="job-card">
+            <div class="image-slider">
+                <img src="https://images.unsplash.com/photo-1581578731548-c64695ce6958?auto=format&fit=crop&w=600&q=80" class="active">
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80">
+                <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=600&q=80">
+            </div>
+            <div class="job-body">
+                <span class="job-badge"><i class="fas fa-broom"></i> IMMEDIATE START</span>
+                <h3 class="job-title">Professional Cleaning Staff</h3>
+                <div class="job-info"><i class="fas fa-map-marker-alt"></i> NY, Chicago, LA, Seattle</div>
+                <div class="job-salary">$200 - $350 / Day</div>
+                <a href="https://www.aplfb8trk.com/3KT1XPJ4/B9S4XFZ/?sub1=dre" class="apply-btn">Submit Application</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Native Ads Container -->
+    <div class="ad-slot">
+        <script async="async" data-cfasync="false" src="https://pl28889414.effectivegatecpm.com/65f86e33ca7d53764823c30eae8c7bb2/invoke.js"></script>
+        <div id="container-65f86e33ca7d53764823c30eae8c7bb2"></div>
+    </div>
+
+    <footer>
+        <div class="footer-cta">
+            <a href="https://www.effectivegatecpm.com/qffirhxr?key=c8894c7791b19362d2b110387867e48e" class="access-btn">BROWSE ALL OFFERS (SERVER 1)</a>
+            <a href="https://www.effectivegatecpm.com/tru603yir?key=79cd343e10bd6fb85a3dae1fcbd77540" class="access-btn">BROWSE ALL OFFERS (SERVER 2)</a>
+        </div>
+
+        <div class="ad-slot">
+            <!-- Banner 728x90 -->
+            <script>
+                atOptions = { 'key' : '24e8c9464e398c6c3d81d2611dfe4003', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/24e8c9464e398c6c3d81d2611dfe4003/invoke.js"></script>
+        </div>
+
+        <p>&copy; 2025 United States Professional Careers Portal. Not affiliated with government but officially partner-verified.</p>
+        
+        <div class="ad-slot">
+            <!-- Banner 468x60 -->
+            <script>
+                atOptions = { 'key' : '7b5955b279358b0cae181236f00ca05c', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+            </script>
+            <script src="https://www.highperformanceformat.com/7b5955b279358b0cae181236f00ca05c/invoke.js"></script>
+        </div>
+    </footer>
+
+    <!-- Social Proof Notification (Bottom Left) -->
+    <div id="activity-pop">
+        <img src="" id="pop-img" class="pop-user-img">
+        <div class="pop-text">
+            <b id="pop-name"></b>
+            <span id="pop-action"></span>
+        </div>
+    </div>
+
+    <!-- Histats -->
+    <script type="text/javascript">var _Hasync= _Hasync|| [];
+    _Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']);
+    _Hasync.push(['Histats.fasi', '1']);
+    _Hasync.push(['Histats.track_hits', '']);
+    (function() {
+    var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+    hs.src = ('//s10.histats.com/js15_as.js');
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+    })();</script>
+
+    <script>
+        // 1. Image Slider Logic
+        const sliderBoxes = document.querySelectorAll('.image-slider');
+        sliderBoxes.forEach(box => {
+            let images = box.querySelectorAll('img');
+            let index = 0;
+            setInterval(() => {
+                images[index].classList.remove('active');
+                index = (index + 1) % images.length;
+                images[index].classList.add('active');
+            }, 3500);
+        });
+
+        // 2. Realistic User Data for Activity Feed
+        const activityData = [
+            {n: "Robert T.", a: "just applied for the USPS Mail Carrier position!", i: "https://i.pravatar.cc/150?u=a1"},
+            {n: "Sarah M.", a: "just got a call for a Dollar Tree Interview!", i: "https://i.pravatar.cc/150?u=a2"},
+            {n: "Christopher K.", a: "just finished his application for Waste Management.", i: "https://i.pravatar.cc/150?u=a3"},
+            {n: "Emily D.", a: "is now viewing the Kelly Services Remote IT offer.", i: "https://i.pravatar.cc/150?u=a4"},
+            {n: "Michael H.", a: "joined the official Telegram VIP support channel.", i: "https://i.pravatar.cc/150?u=a5"},
+            {n: "Jennifer S.", a: "applied for Cleaning Staff in New York City.", i: "https://i.pravatar.cc/150?u=a6"},
+            {n: "Thomas B.", a: "is checking eligibility for Federal Pensions at USPS.", i: "https://i.pravatar.cc/150?u=a7"}
+        ];
+
+        // 3. Social Proof Popup Logic
+        function showNotification() {
+            const pop = document.getElementById('activity-pop');
+            const data = activityData[Math.floor(Math.random() * activityData.length)];
+            
+            document.getElementById('pop-img').src = data.i;
+            document.getElementById('pop-name').innerText = data.n;
+            document.getElementById('pop-action').innerText = data.a;
+
+            pop.classList.add('show');
+            setTimeout(() => pop.classList.remove('show'), 5500);
+        }
+
+        setInterval(showNotification, 11000); // Trigger every 11 seconds
+        setTimeout(showNotification, 3000); // Initial trigger
+    </script>
+</body>
+</html>
